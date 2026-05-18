@@ -85,4 +85,3 @@ Este é um projeto acadêmico de laboratório. O manuseio de regras de `iptables
 
 ---
 *Construído como laboratório prático de Hardening e Redes - Desenvolvido em Go.*
-```
