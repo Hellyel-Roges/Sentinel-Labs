@@ -1,0 +1,15 @@
+# Binários do Go
+/bin/
+*.exe
+*.out
+
+# Segurança (NUNCA subir chaves privadas)
+*.key
+*.crt
+
+# Arquivos do Sistema Operacional
+.DS_Store
+
+# Pastas de IDEs
+.vscode/
+.idea/

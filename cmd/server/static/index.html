@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SentinelMesh Active IPS</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d1117; color: #c9d1d9; padding: 40px; }
+        table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 8px; overflow: hidden; border: 1px solid #30363d; }
+        th, td { padding: 15px; border-bottom: 1px solid #30363d; text-align: left; }
+        th { background: #21262d; color: #58a6ff; text-transform: uppercase; font-size: 12px; }
+        .blocked { color: #f85149; font-weight: bold; }
+        .active { color: #3fb950; font-weight: bold; }
+        h1 { color: #58a6ff; }
+    </style>
+</head>
+<body>
+    <h1>SentinelMesh - Active IPS Monitor</h1>
+    <table>
+        <thead>
+            <tr><th>IP Origem</th><th>Requisições (em 2s)</th><th>Expira em</th><th>Status do Firewall</th></tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+    </table>
+
+    <script>
+        const eventSource = new EventSource("/events");
+        eventSource.onmessage = function(event) {
+            const stats = JSON.parse(event.data);
+            const tbody = document.getElementById("table-body");
+            tbody.innerHTML = ""; 
+
+            stats.forEach(s => {
+                const row = `
+                    <tr>
+                        <td>${s.ip}</td>
+                        <td>${s.count}</td>
+                        <td>${s.is_banned ? s.ttl : '-'}</td>
+                        <td class="${s.is_banned ? 'blocked' : 'active'}">${s.is_banned ? 'BLOQUEADO' : 'ATIVO'}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        };
+    </script>
+</body>
+</html>
